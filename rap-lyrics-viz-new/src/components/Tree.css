@@ -1,0 +1,132 @@
+.node-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+}
+
+.node-content {
+  padding: 16px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: visible; /* 接続線が見えるように */
+  margin-bottom: 40px;
+}
+
+/* --- ツリー表示 ON 時の線の設定 (.show-lines) --- */
+
+/* 親から子へ伸びる縦線 */
+.show-lines .children-container {
+  position: relative;
+  border-left: 2px solid rgba(255, 255, 255, 0.3);
+  margin-left: 20px;
+  padding-left: 20px;
+}
+
+/* 各ノードから左の縦線へ繋ぐ横線 */
+.show-lines .node-content::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -22px;
+  width: 22px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 一番上の要素には線を引かない */
+.show-lines > .node-wrapper::before,
+.show-lines > .node-wrapper > .node-content::before {
+  display: none;
+}
+
+/* --- 大中小の圧倒的な区別 --- */
+
+/* 大：特大・黄・左端 */
+.type-section { 
+  align-self: flex-start; 
+  width: 75%; 
+  margin-left: 3%; 
+  background: rgba(255, 255, 0, 0.3) !important;
+  border: none !important; 
+}
+.type-section .node-label { 
+  font-size: 3.5rem !important; 
+  text-align: left; 
+  justify-content: flex-start;
+}
+
+/* 中：中・黄・中央 */
+.type-mid { 
+  align-self: center; 
+  width: 75%; 
+  background: rgba(255, 20, 147, 0.3) !important; 
+  border: none !important; 
+}
+.type-mid .node-label { 
+  font-size: 2.2rem !important; 
+  text-align: left; 
+  justify-content: flex-start; 
+}
+
+/* 小：小・紫・右端 */
+.type-small, .type-tiny { 
+  align-self: flex-end; 
+  width: 55%; 
+  margin-right: 3%; 
+  background: rgba(255, 20, 147, 0.3) !important; 
+  border: none !important; 
+}
+.type-small .node-label, .type-tiny .node-label { 
+  font-size: 1.4rem !important; 
+  text-align: left;
+  justify-content: flex-start;
+}
+
+/* 共通ラベル設定 */
+.node-label {
+  font-family: "Sawarabi Mincho", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "MS PMincho", serif;
+  font-weight: 900;
+  line-height: 1.1;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  letter-spacing: 0.05em;
+  color: #00d4ff;
+  text-shadow: 
+    -1px -1px 0 #ffffff,  
+     1px -1px 0 #ffffff,
+    -1px  1px 0 #ffffff,
+     1px  1px 0 #ffffff,
+     2px  2px 0px #0088aa;
+}
+
+/* --- 蛍光フォーカス時 --- */
+.node-content.focused {
+  background: rgba(0, 212, 255, 1) !important;
+  border: 4px solid #ffffff !important;
+  z-index: 1000;
+  box-shadow: 0 0 70px rgba(0, 212, 255, 0.8) !important;
+}
+
+.node-content.focused .node-label,
+.node-content.focused .char-span {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+.char-span {
+  display: inline-block;
+  white-space: pre-wrap;
+}
+
+.children-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
